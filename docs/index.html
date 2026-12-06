@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberCane: Neuro-Symbolic RAG for Privacy-Preserving Phishing Detection</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <title>CyberCane: Privacy-Bounded Neuro-Symbolic Retrieval for Phishing Detection Under Distribution Shift</title>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         * {
@@ -698,7 +697,7 @@
         </div>
 
         <!-- Header -->
-        <h1>CyberCane: Neuro-Symbolic RAG for Privacy-Preserving Phishing Detection with Formal Ontology Reasoning</h1>
+        <h1>CyberCane: A Privacy-Bounded Neuro-Symbolic Retrieval Framework for Phishing Detection Under Distribution Shift</h1>
 
         <div class="authors">
             Safayat Bin Hakim<sup>1</sup>,
@@ -721,44 +720,42 @@
         </div>
 
         <div class="links">
-            <a href="https://github.com/sbhakim/Cybercane" class="btn github">📁 GitHub</a>
+            <a href="https://github.com/sbhakim/Cybercane/tree/calibration-study-revision" class="btn github">📁 GitHub</a>
             <a href="https://arxiv.org/abs/2604.23563" class="btn">📄 Paper</a>
-            <a href="https://github.com/sbhakim/Cybercane#quick-start-5-minutes" class="btn">🚀 Quick Start</a>
-            <a href="https://github.com/sbhakim/Cybercane/tree/main/dataset_cybercane" class="btn">📊 Datasets</a>
+            <a href="https://github.com/sbhakim/Cybercane#quick-start" class="btn">🚀 Quick Start</a>
+            <a href="https://github.com/sbhakim/Cybercane#reproducing-the-paper" class="btn">📊 Reproduce</a>
         </div>
 
         <!-- Comparison Grid -->
         <div class="comparison-grid">
             <div class="comparison-box phase1">
-                <h4>Phase 1: Symbolic Rules</h4>
+                <h4>Trained Classifiers</h4>
                 <ul class="feature-list">
-                    <li><span class="check">✓</span> Zero cost ($0)</li>
-                    <li><span class="check">✓</span> Explainable decisions</li>
-                    <li><span class="check">✓</span> No PHI exposure</li>
-                    <li><span class="cross">✗</span> Lower precision (83.0%)</li>
-                    <li><span class="cross">✗</span> Higher FPR (2.9%)</li>
+                    <li><span class="check">✓</span> Highest recall with labeled site mail</li>
+                    <li><span class="check">✓</span> Rank deployment mail well</li>
+                    <li><span class="cross">✗</span> Thresholds do not transfer</li>
+                    <li><span class="cross">✗</span> 9–94× the 1% FPR budget under shift</li>
                 </ul>
             </div>
 
             <div class="comparison-box phase2">
-                <h4>Phase 2: RAG Pipeline</h4>
+                <h4>CyberCane</h4>
                 <ul class="feature-list">
-                    <li><span class="check">✓</span> High precision (99.5%)</li>
-                    <li><span class="check">✓</span> Low FPR (0.16%)</li>
-                    <li><span class="check">✓</span> PII redacted</li>
-                    <li><span class="check">✓</span> Ontology reasoning</li>
-                    <li><span class="check">✓</span> Cost-effective ($0.0017)</li>
+                    <li><span class="check">✓</span> Overrun reduced 2.7–6.1×</li>
+                    <li><span class="check">✓</span> 5.4% FPR at 86.4% recall (main shift)</li>
+                    <li><span class="check">✓</span> Local screening, no text sent out</li>
+                    <li><span class="check">✓</span> Verdicts traceable to rules and neighbors</li>
+                    <li><span class="cross">✗</span> Needs a representative calibration set</li>
                 </ul>
             </div>
 
             <div class="comparison-box baseline">
-                <h4>GPT-4 Direct Baseline</h4>
+                <h4>Zero-Shot LLM (70B)</h4>
                 <ul class="feature-list">
-                    <li><span class="check">✓</span> High recall (99.0%)</li>
-                    <li><span class="check">✓</span> Lowest cost ($0.0001)</li>
-                    <li><span class="cross">✗</span> Lower precision (93.2%)</li>
-                    <li><span class="cross">✗</span> High FPR (5.9%)</li>
-                    <li><span class="cross">✗</span> 53.2% PHI exposure</li>
+                    <li><span class="check">✓</span> Best ranking at strict FPR</li>
+                    <li><span class="check">✓</span> Insensitive to the calibration source</li>
+                    <li><span class="cross">✗</span> Must receive each email</li>
+                    <li><span class="cross">✗</span> 14–24× slower in our measurement</li>
                 </ul>
             </div>
         </div>
@@ -766,34 +763,34 @@
         <!-- Key Metrics -->
         <div class="metrics-grid">
             <div class="metric-card">
-                <div class="metric-value">99.5%</div>
-                <div class="metric-label">Phase 2 Precision</div>
+                <div class="metric-value">9–94×</div>
+                <div class="metric-label">Budget Overrun of Trained Detectors</div>
             </div>
             <div class="metric-card">
-                <div class="metric-value">0.16%</div>
-                <div class="metric-label">False Positive Rate</div>
+                <div class="metric-value">2.7–6.1×</div>
+                <div class="metric-label">Overrun Reduction by CyberCane</div>
             </div>
             <div class="metric-card">
-                <div class="metric-value">542×</div>
-                <div class="metric-label">Healthcare ROI</div>
+                <div class="metric-value">96%</div>
+                <div class="metric-label">Test Leakage of a Random DataPhish Split</div>
             </div>
             <div class="metric-card">
-                <div class="metric-value">0%</div>
-                <div class="metric-label">PHI Exposure</div>
+                <div class="metric-value">0.20 s</div>
+                <div class="metric-label">Local Screening per Email</div>
             </div>
         </div>
 
         <!-- Abstract -->
         <h2>Abstract</h2>
         <div class="abstract">
-            Privacy-critical domains require phishing detection systems that satisfy contradictory constraints: near-zero false positives to prevent workflow disruption, transparent explanations for non-expert staff, strict regulatory compliance prohibiting sensitive data exposure to external APIs, and robustness against AI-generated attacks. Existing rule-based systems are brittle to novel campaigns, while LLM-based detectors violate privacy regulations through unredacted data transmission. We introduce CyberCane, a neuro-symbolic framework integrating deterministic symbolic analysis with privacy-preserving retrieval-augmented generation (RAG). Our dual-phase pipeline applies lightweight symbolic rules to email metadata, then escalates borderline cases to semantic classification via RAG with automated sensitive data redaction and retrieval from a phishing-only corpus. We further introduce PhishOnt, an OWL ontology enabling verifiable attack classification through formal reasoning chains. Evaluation on DataPhish 2025 (12.3k emails; mixed human/LLM) and Nazario/SpamAssassin demonstrates a 78.6-point recall gain over symbolic-only detection on AI-generated threats, with precision exceeding 98% and FPR as low as 0.16%. Healthcare deployment projects a 542&times; ROI; tunable operating points support diverse risk tolerances, with open-source implementation at <a href="https://github.com/sbhakim/Cybercane">github.com/sbhakim/Cybercane</a>.
+            Organizations usually calibrate phishing detectors on public corpora, because privacy rules make their own labeled legitimate mail hard to collect. This practice breaks the false-positive budget of trained detectors: calibrated for a 1% false-positive rate (FPR) on older public mail and deployed on DataPhish 2025, they realize 20.2&ndash;22.9% FPR, 9&ndash;94&times; the budget across three calibration sources. The cause is calibration transfer, not ranking: the classifiers separate the deployment mail well, but their thresholds do not transfer. We introduce CyberCane, a privacy-bounded neuro-symbolic detector that scores email only by similarity to known phishing in a redacted, training-only index, plus deterministic rules, and calibrates verdicts to an explicit FPR budget. Because legitimate mail never enters its score, only its threshold depends on the calibration source. Under the same shift CyberCane realizes 5.4% FPR at 86.4% recall, reducing the overrun 2.7&ndash;6.1&times; across sources, seeds, a second shift family, and a local embedder. A segment-level variant, scoring an email's most phishing-like part, lowers the realized FPR a further 1.2&ndash;2.7&times; at equal ranking quality and withstands benign padding. CyberCane screens an email locally in 0.20&nbsp;s, sending no text out; a 70B zero-shot LLM ranks better at strict FPR but was 14&ndash;24&times; slower in our measurement and must receive each email. We also show that LLM rewriting does not evade embedding-based detectors and that a random split of DataPhish 2025 leaks 96% of its test set. All protocols were fixed in advance, and the released splits and code let a deployer measure realized FPR before trusting a budget.
         </div>
 
         <!-- Architecture -->
         <h2>System Architecture</h2>
         <div class="architecture reveal">
-            <img src="images/cybercane_architecture.jpg" alt="CyberCane Neuro-Symbolic Architecture">
-            <p style="margin-top: 10px; color: #666; font-style: italic;">Dual-phase neuro-symbolic pipeline with privacy-preserving RAG and formal ontology reasoning.</p>
+            <img src="images/cybercane_architecture_v3.png" alt="CyberCane pipeline">
+            <p style="margin-top: 10px; color: #666; font-style: italic;">Phase 1 analyzes the raw email on premises with deterministic rules and the PhishOnt ontology. The redactor is the gate of the privacy boundary, so Phase 2 sees only redacted text. The risk score combines similarity to a training-only phishing index with the Phase 1 prior; its thresholds are calibrated on legitimate mail for an FPR budget, so legitimate mail sets only the thresholds, never the score.</p>
         </div>
 
         <!-- Healthcare Application -->
@@ -808,257 +805,168 @@
         <!-- Results -->
         <h2>Results</h2>
 
-        <h3>Table 1: Detection Performance (Precision/Recall/FPR)</h3>
-        <table class="reveal">
-            <thead>
-                <tr>
-                    <th>Dataset (test)</th>
-                    <th>Method</th>
-                    <th>Precision</th>
-                    <th>Recall</th>
-                    <th>FPR</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td rowspan="2">Nazario.clean + SpamAssassin<br>(n=1,110)</td>
-                    <td>Phase 1 (Rules)</td>
-                    <td>83.0%</td>
-                    <td>17.8%</td>
-                    <td>2.9%</td>
-                </tr>
-                <tr class="highlight">
-                    <td>Phase 2 (RAG, k=8)</td>
-                    <td><strong>99.5%</strong></td>
-                    <td><strong>37.2%</strong></td>
-                    <td><strong>0.16%</strong></td>
-                </tr>
-                <tr>
-                    <td rowspan="2">DataPhish 2025<br>(n=2,337; ~75% LLM-generated)</td>
-                    <td>Phase 1 (Rules)</td>
-                    <td>93.4%</td>
-                    <td>20.5%</td>
-                    <td>—</td>
-                </tr>
-                <tr>
-                    <td>Phase 2 (RAG, k=8)</td>
-                    <td>98.2%</td>
-                    <td>99.1%</td>
-                    <td>—</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h3>Table 2: Privacy and Cost Tradeoffs vs Direct LLM Baseline</h3>
+        <h3>Table 1: False-Positive Budget Under Benign-Distribution Shift</h3>
+        <p class="reveal" style="color: #666; font-style: italic;">Calibration on Nazario + SpamAssassin, deployment on decontaminated DataPhish 2025 (phishing vs. legitimate; mean over five seeds; 95% cluster-bootstrap CI of the FPR at a 1% budget).</p>
         <table class="reveal">
             <thead>
                 <tr>
                     <th>Method</th>
-                    <th>Precision</th>
+                    <th>FPR (1% budget)</th>
+                    <th>95% CI</th>
                     <th>Recall</th>
-                    <th>F1</th>
-                    <th>FPR</th>
-                    <th>Cost/email</th>
-                    <th>PHI Exposure</th>
+                    <th>FPR (zero-FP rule)</th>
+                    <th>Recall (zero-FP rule)</th>
                 </tr>
             </thead>
             <tbody>
-                <tr class="highlight">
-                    <td><strong>CyberCane (RAG, k=8)</strong></td>
-                    <td><strong>99.5%</strong></td>
-                    <td>37.2%</td>
-                    <td>54.1%</td>
-                    <td><strong>0.16%</strong></td>
-                    <td>$0.0017</td>
-                    <td><strong>0%</strong> &#8224;</td>
-                </tr>
-                <tr>
-                    <td>TF-IDF LR + Redaction &#167;</td>
-                    <td>98.8%</td>
-                    <td>97.4%</td>
-                    <td>98.1%</td>
-                    <td>0.98%</td>
-                    <td><strong>$0</strong></td>
-                    <td><strong>0%</strong> &#8224;</td>
-                </tr>
-                <tr>
-                    <td>GPT-4 Direct (unredacted)</td>
-                    <td>93.2%</td>
-                    <td><strong>99.0%</strong></td>
-                    <td><strong>96.0%</strong></td>
-                    <td>5.9%</td>
-                    <td>$0.0001</td>
-                    <td>53.2%</td>
-                </tr>
+                <tr><td>TF-IDF LR (B3)</td><td>22.9%</td><td>[17.4, 29.1]</td><td>98.2%</td><td>13.6%</td><td>94.3%</td></tr>
+                <tr><td>Embedding LR (B9)</td><td>20.2%</td><td>[14.8, 26.3]</td><td>99.7%</td><td>8.9%</td><td>97.4%</td></tr>
+                <tr><td>Two-class kNN (B10)</td><td>22.5%</td><td>[16.6, 28.7]</td><td>100.0%</td><td>10.9%</td><td>97.1%</td></tr>
+                <tr><td>Phishing-only TF-IDF kNN (B11)</td><td>4.5%</td><td>[2.2, 7.1]</td><td>79.8%</td><td>0.1%</td><td>25.8%</td></tr>
+                <tr class="highlight"><td><strong>CyberCane</strong></td><td><strong>5.4%</strong></td><td>[2.4, 8.8]</td><td><strong>86.4%</strong></td><td><strong>1.2%</strong></td><td><strong>77.3%</strong></td></tr>
+                <tr><td>Zero-shot LLM, gpt-oss-120b (B12)</td><td>0.7%</td><td>[0.1, 1.7]</td><td>56.4%</td><td>0.2%</td><td>22.5%</td></tr>
             </tbody>
         </table>
 
-        <h3>Table 3: Operating Modes (Tunable Thresholds)</h3>
+        <h3>Table 2: Generality Across Calibration Sources</h3>
+        <p class="reveal" style="color: #666; font-style: italic;">FPR / recall at a 1% budget set on each older legitimate-mail source, deployed on DataPhish 2025 (mean of five seeds). Overrun reduction: FPR of the better trained baseline divided by CyberCane's FPR.</p>
         <table class="reveal">
             <thead>
                 <tr>
-                    <th>Mode</th>
-                    <th>Similarity Threshold</th>
-                    <th>Precision</th>
-                    <th>Recall</th>
-                    <th>F1</th>
-                    <th>FPR</th>
+                    <th>Calibration source</th>
+                    <th>TF-IDF LR</th>
+                    <th>Embedding LR</th>
+                    <th>Phishing-only TF-IDF</th>
+                    <th>CyberCane</th>
+                    <th>Overrun reduction</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Conservative</td>
-                    <td>0.50</td>
-                    <td>99.3%</td>
-                    <td>29.5%</td>
-                    <td>45.5%</td>
-                    <td>0.16%</td>
-                </tr>
-                <tr>
-                    <td>Baseline</td>
-                    <td>0.45</td>
-                    <td>99.5%</td>
-                    <td>37.2%</td>
-                    <td>54.1%</td>
-                    <td>0.16%</td>
-                </tr>
-                <tr class="highlight">
-                    <td><strong>Balanced (Default)</strong></td>
-                    <td>0.40</td>
-                    <td><strong>99.5%</strong></td>
-                    <td><strong>40.0%</strong></td>
-                    <td><strong>57.1%</strong></td>
-                    <td><strong>0.16%</strong></td>
-                </tr>
-                <tr>
-                    <td>Moderate</td>
-                    <td>0.35</td>
-                    <td>99.5%</td>
-                    <td>42.2%</td>
-                    <td>59.3%</td>
-                    <td>0.16%</td>
-                </tr>
-                <tr>
-                    <td>Aggressive</td>
-                    <td>0.30</td>
-                    <td>99.5%</td>
-                    <td>44.6%</td>
-                    <td>61.6%</td>
-                    <td>0.16%</td>
-                </tr>
+                <tr><td>SpamAssassin (2002)</td><td>22.9 / 98.2</td><td>20.2 / 99.7</td><td>4.5 / 79.8</td><td><strong>5.4 / 86.4</strong></td><td>3.8&times;</td></tr>
+                <tr><td>CEAS (2008)</td><td>8.8 / 93.7</td><td>10.6 / 98.9</td><td>2.6 / 73.2</td><td><strong>1.4 / 78.4</strong></td><td>6.1&times;</td></tr>
+                <tr><td>Ling-Spam (list archive)</td><td>71.7 / 99.6</td><td>93.6 / 100.0</td><td>19.5 / 89.2</td><td><strong>26.9 / 94.7</strong></td><td>2.7&times;</td></tr>
             </tbody>
         </table>
 
+        <h3>Table 3: Ranking Quality and Measured Deployment Cost</h3>
+        <p class="reveal" style="color: #666; font-style: italic;">Ranking: oracle recall at 1% realized FPR and partial AUROC (FPR &le; 2%) on DataPhish 2025, range over three calibration sources. Per email: median latency over 100 DataPhish emails, measured in our setting (CyberCane on a local CPU, 8 threads; the LLM through a hosted provider, timed end to end including the network), so latency ratios are not a same-hardware comparison.</p>
+        <table class="reveal">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Recall at 1% FPR</th>
+                    <th>pAUC (FPR &le; 2%)</th>
+                    <th>Latency (s)</th>
+                    <th>USD per 10<sup>6</sup> emails</th>
+                    <th>Characters sent out</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight"><td><strong>CyberCane, local embedder</strong></td><td colspan="2">lower than cloud (see paper)</td><td><strong>0.20</strong></td><td><strong>0.00</strong></td><td><strong>0</strong></td></tr>
+                <tr><td>CyberCane, cloud embedder</td><td>71.4&ndash;73.2%</td><td>0.850&ndash;0.864</td><td>0.33</td><td>6.45</td><td>788</td></tr>
+                <tr><td>Zero-shot gpt-oss-120b (B12)</td><td>51.6&ndash;56.9%</td><td>0.754&ndash;0.787</td><td>&mdash;</td><td>33.26</td><td>1,362</td></tr>
+                <tr><td>Zero-shot Llama 3.3 70B (B13)</td><td>83.7%</td><td>0.918&ndash;0.926</td><td>4.62</td><td>63.67</td><td>1,362</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Table 4: Leakage Audit of DataPhish 2025</h3>
+        <table class="reveal">
+            <thead>
+                <tr>
+                    <th>Audit item</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Random-split test rows with a rewrite sibling in training</td><td><strong>2,211 / 2,300 (96.1%)</strong></td></tr>
+                <tr><td>Retrieval recall on the random split: all rows / rows without a sibling</td><td>99.1% / 82.1%</td></tr>
+                <tr><td>DataPhish phishing test rows near-duplicating Nazario/SpamAssassin training</td><td>602 of 900</td></tr>
+                <tr><td>DataPhish rows / independent groups after leak-free grouping</td><td>12,300 / 2,699</td></tr>
+            </tbody>
+        </table>
         <p style="margin-top: 10px; color: #666; font-style: italic;">
-            Note: FPR remains constant at 0.16% across all modes via shared Phase 1 high-confidence threshold (score &ge; 5).
-            &#8224; PHI redacted before API transmission. &#167; Privacy-constrained fair comparison using same redaction pipeline as CyberCane.
-            CyberCane provides 6&times; lower FPR (0.16% vs. 0.98%), PhishOnt verifiable reasoning chains, and tunable operating points.
+            All results use group-aware, leak-free splits (rewrite families and near-duplicates never cross splits) with cross-corpus decontamination. Earlier results on this page used a random DataPhish split, which this audit shows leaks most of its test set; they have been withdrawn.
         </p>
-
-        <h3>Table 4: PhishOnt Ontology Coverage</h3>
-        <table class="reveal">
-            <thead>
-                <tr>
-                    <th>Split</th>
-                    <th>Coverage</th>
-                    <th>Description</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Overall (n=1,110)</td>
-                    <td><strong>85.0%</strong></td>
-                    <td>All test emails</td>
-                </tr>
-                <tr>
-                    <td>Phishing (n=495)</td>
-                    <td>76.8%</td>
-                    <td>Phishing emails classified</td>
-                </tr>
-                <tr>
-                    <td>Benign (n=615)</td>
-                    <td><strong>91.7%</strong></td>
-                    <td>Legitimate emails classified</td>
-                </tr>
-            </tbody>
-        </table>
 
         <!-- Notable Findings -->
         <h2>Notable Findings</h2>
 
-        <h3>Layered Defense: Phase 2 Closes Phase 1 Blind Spots</h3>
+        <h3>Calibration Fails, Ranking Does Not</h3>
         <p class="reveal">
-            79.5% of phishing emails evade Phase 1 symbolic rules (rising to 95.8% for Neutral-tone and 97.2% for Greed-tone emails).
-            Phase 2 RAG recovers 99.0% of these Phase 1-evaded attacks, resulting in a combined two-phase miss rate of only <strong>0.8%</strong>.
-            This demonstrates that the dual-phase architecture is essential: neither phase alone achieves healthcare-grade performance.
+            With thresholds chosen on the deployment mail itself (an oracle no deployer has), the trained baselines rank DataPhish 2025 well
+            (two-class kNN reaches an AUROC of 0.989). Their 9&ndash;94&times; budget overrun is therefore a failure of calibration transfer, not of ranking.
+            Because CyberCane scores only resemblance to known phishing, legitimate mail sets only its threshold, which transfers far better.
         </p>
 
-        <h3>PII Quantification: Redaction Scope</h3>
+        <h3>Benign Shift, Not LLM-Written Attacks, Drives the Overrun</h3>
         <p class="reveal">
-            50.7% of DataPhish 2025 emails contain at least one PII item (mean 1.63 items/email), confirming that
-            unredacted transmission to external APIs exposes sensitive data at scale. CyberCane's automated redaction
-            pipeline eliminates this exposure entirely before any API call, achieving 0% PHI leakage across all test conditions.
+            When legitimate mail comes from the same distribution and only the attack author changes from human to LLM, no method exceeds 1.2% FPR
+            at the 1% budget, and embedding-based and trained detectors keep their recall within about two points. Lexical (TF-IDF) retrieval is the
+            exception, recovering only 27.2% of LLM rewrites against 87.7% for CyberCane.
         </p>
 
-        <h3>Confidence Discriminability</h3>
+        <h3>Segment-Level Scoring Resists Benign Padding</h3>
         <p class="reveal">
-            Phase 2 RAG produces meaningfully separated confidence distributions: phishing emails receive a mean similarity
-            score of 54.6% versus 52.8% for benign emails. Critically, 85.5% of benign emails fall below the phishing mean,
-            providing a clear statistical basis for the conservative 0.40 threshold that drives the 0.16% FPR.
+            Appending legitimate text of equal length cuts whole-email CyberCane's recall to 25&ndash;85%. CyberCane-Seg, which scores an email's most
+            phishing-like segment, keeps 83&ndash;94% of its recall and also lowers the realized FPR at the 1% budget a further 1.2&ndash;2.7&times;.
+        </p>
+
+        <h3>Calibration-Set Representativeness Matters</h3>
+        <p class="reveal">
+            With broad mailing-list traffic (CEAS) as the calibration source, CyberCane stays close to the budget (1.4%); with a single narrow
+            academic list (Ling-Spam), every method fails, CyberCane included (26.9%). An FPR budget set on public data should be checked on an
+            organization's own mail before it is relied on.
         </p>
 
         <!-- Methodology -->
         <h2>Methodology</h2>
 
         <h3>Phase 1: Deterministic Symbolic Analysis</h3>
-        <p class="reveal">Applies rule-based heuristics without external API calls:</p>
+        <p class="reveal">Applies weighted rules locally, without external calls:</p>
         <ul class="reveal" style="margin-left: 30px; margin-top: 10px;">
-            <li><strong>DNS validation:</strong> MX record lookup, SPF/DMARC compliance checks</li>
-            <li><strong>URL analysis:</strong> IP literal detection, shortened URL identification, domain lookalikes</li>
-            <li><strong>Content patterns:</strong> Urgency cues, credential requests, freemail/brand mismatches</li>
-            <li><strong>Decision threshold:</strong> Score ≥ 5 → High-confidence verdict (skip Phase 2)</li>
+            <li><strong>Sender authentication:</strong> MX, SPF, and DMARC records, checked as the standards specify (implicit MX, DMARC organizational-domain fallback, failed lookups treated as unknown)</li>
+            <li><strong>URL analysis:</strong> IP-literal links, shortened links, lookalike and freemail-brand domains</li>
+            <li><strong>Content cues:</strong> urgency language and credential requests</li>
+            <li><strong>Verdict:</strong> benign, needs review, or phishing (score &ge; 5, which passes through unchanged)</li>
         </ul>
 
-        <h3>Phase 2: Privacy-Preserving RAG</h3>
-        <p class="reveal">Escalates ambiguous cases through a privacy-first pipeline:</p>
+        <h3>Phase 2: Phishing-Only Retrieval and Calibrated Risk Score</h3>
+        <p class="reveal">Runs only on redacted text:</p>
         <ol class="reveal" style="margin-left: 30px; margin-top: 10px;">
-            <li><strong>PII Redaction:</strong> Regex-based entity removal (emails, phone numbers, SSNs, medical IDs)</li>
-            <li><strong>Embedding:</strong> OpenAI text-embedding-3-small (1536-dim vectors)</li>
-            <li><strong>HNSW Retrieval:</strong> k=8 nearest neighbors from phishing-only corpus (pgvector)</li>
-            <li><strong>LLM Reasoning:</strong> GPT-4.1-mini generates explanations with retrieved context</li>
-            <li><strong>Conservative Thresholds:</strong> Top similarity ≥ 0.40, Avg-Top-3 ≥ 0.35</li>
+            <li><strong>Privacy boundary:</strong> one auditable function masks identifiers (patterns plus a local named-entity model) before any external call, keeping phishing signals such as URL hosts and brand names</li>
+            <li><strong>Embedding:</strong> text-embedding-3-small (cloud) or bge-base-en-v1.5 (local, no text leaves the organization)</li>
+            <li><strong>Retrieval:</strong> cosine similarity to an index of training phishing only</li>
+            <li><strong>Risk score:</strong> neighbor similarity combined with the Phase 1 prior, which can raise but never lower it</li>
+            <li><strong>Calibrated decision:</strong> thresholds set on legitimate validation mail for an explicit FPR budget (and a wider review budget)</li>
         </ol>
 
-        <h3>PhishOnt: Formal Ontology Reasoning</h3>
-        <p class="reveal">OWL-based ontology with SWRL rules maps observed indicators to formal attack classifications:</p>
+        <h3>PhishOnt: Ontology-Informed Rule Matching</h3>
+        <p class="reveal">An OWL ontology encodes attack patterns over Phase 1 indicators:</p>
         <ul class="reveal" style="margin-left: 30px; margin-top: 10px;">
-            <li>8 attack types (credential phishing, BEC, malware distribution, etc.)</li>
-            <li>15 indicator classes (domain spoofing, urgency, missing authentication)</li>
-            <li>Verifiable reasoning chains for interpretability</li>
-            <li>85.0% coverage on test split (n=1,110)</li>
+            <li>8 attack classes defined by <code>owl:equivalentClass</code> axioms, parsed into the rules executed at run time</li>
+            <li>A class is asserted only when every premise holds; partial matches are reported as suggestions with their missing premises</li>
+            <li>The ontology adds checkable evidence for explanations and never changes the verdict</li>
         </ul>
 
-        <h3>Multi-Layer Explanation System</h3>
+        <h3>Evidence-Checked Explanations</h3>
         <div class="architecture reveal">
-            <img src="images/explanation_generation-1.png" alt="Multi-Layer Explanation Generation Example" style="max-width: 70%;">
+            <img src="images/explanation_example_v5.png" alt="A checked explanation for a phishing test email" style="max-width: 85%;">
             <p style="margin-top: 10px; color: #666; font-style: italic;">
-                Example Medicare phishing detection showing three explanation layers: (1) Symbolic evidence from DNS/SMTP analysis, (2) Retrieved similar phishing examples with similarity scores, (3) GPT-4.1-mini contextual reasoning. Final verdict: 94% confidence with actionable recommendations.
+                A checked explanation for a phishing test email (real system output; claims shortened). Phase 1 analyzes the raw email; retrieval and the explanation model see only redacted text. Each tagged claim is checked against the stored evidence, and the verdict is fixed before the explanation is generated.
             </p>
         </div>
 
         <!-- Reproducibility -->
         <h2>Reproducibility</h2>
-        <p class="reveal">All evaluation scripts, datasets, and threshold configurations are available in the repository:</p>
+        <p class="reveal">The code for every reported experiment is on the <a href="https://github.com/sbhakim/Cybercane/tree/calibration-study-revision"><code>calibration-study-revision</code></a> branch (all corpora are public; splits are rebuilt by script):</p>
         <ul class="reveal" style="margin-left: 30px; margin-top: 10px;">
-            <li><code>reports_cybercane/eval_test_split.py</code> — Test split evaluator</li>
-            <li><code>reports_cybercane/bootstrap_ci.py</code> — 1000-sample bootstrap confidence intervals</li>
-            <li><code>reports_cybercane/statistical_significance.py</code> — McNemar χ² tests</li>
-            <li><code>reports_cybercane/cost_benefit_analysis.py</code> — ROI and cost-benefit calculations</li>
-            <li><code>reports_cybercane/tune_thresholds.py</code> — Threshold optimization (F1-maximizing grid search)</li>
-            <li><code>dataset_cybercane/best_thresholds_dataphish.json</code> — Optimal threshold configuration</li>
-            <li><code>dataset_cybercane/Nazario.clean.csv</code> — Nazario phishing corpus (n=1,110)</li>
-            <li><code>dataset_cybercane/dataphish_test.jsonl</code> — DataPhish 2025 test split (n=2,337)</li>
-            <li><code>dataset_cybercane/dataphish_val.jsonl</code> — DataPhish 2025 validation split</li>
+            <li><code>api/app/evaluation/build_splits_v2.py</code> &mdash; group-aware, leak-free splits (five seeds)</li>
+            <li><code>api/app/evaluation/replicate_c1_decontam.py</code> &mdash; main shift with decontamination and cluster-bootstrap CIs</li>
+            <li><code>api/app/evaluation/r2_benign_shift.py</code>, <code>b2_benign_only.py</code> &mdash; generality across calibration sources and shift families</li>
+            <li><code>api/app/evaluation/frontier_f1.py</code> &mdash; ranking versus calibration (oracle frontier)</li>
+            <li><code>api/app/evaluation/s5_segment_retrieval.py</code> &mdash; segment-level scoring and padding robustness</li>
+            <li><code>api/app/evaluation/llm_zero_shot.py</code>, <code>b13_second_llm.py</code> &mdash; zero-shot LLM baselines</li>
+            <li><code>api/app/evaluation/s2_cost_latency.py</code> &mdash; measured latency, cost, and external exposure</li>
         </ul>
 
         <!-- Quick Start -->
@@ -1083,7 +991,7 @@ curl -X POST http://localhost:8000/ai/analyze \
         <h2>Citation</h2>
         <pre class="reveal"><code>@article{hakim2026cybercane,
   author    = {S. B. Hakim and A. Afzal and Q. Zhao and V. Majmundar and P. Sloboda and H. H. Song},
-  title     = {{CyberCane}: Neuro-Symbolic {RAG} for Privacy-Preserving Phishing Detection with Formal Ontology Reasoning},
+  title     = {{CyberCane}: a privacy-bounded neuro-symbolic retrieval framework for phishing detection under distribution shift},
   journal   = {arXiv preprint arXiv:2604.23563},
   year      = {2026},
   note      = {[Online]. Available: \url{https://arxiv.org/abs/2604.23563}},
