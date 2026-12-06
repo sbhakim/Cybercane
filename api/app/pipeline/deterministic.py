@@ -287,7 +287,7 @@ def score_email(*, sender: str, subject: str, body: str, url_flag: int,
                 allowed_brand_domains: List[str] | None = None,
                 rule_weights: Dict[str, int] | None = None,
                 enable_dns_checks: bool = True,
-                auth_policy: str = "strict") -> Decision:
+                auth_policy: str = "rfc") -> Decision:
     """
     Score an email using deterministic rules and return verdict + reasons.
 
@@ -299,8 +299,8 @@ def score_email(*, sender: str, subject: str, body: str, url_flag: int,
         allowed_brand_domains: Optional brand allowlist for lookalike checks
         rule_weights: Optional override for RULE_WEIGHTS
         enable_dns_checks: Toggle MX/SPF/DMARC lookups (tests/offline)
-        auth_policy: "strict" (default, unchanged) or "rfc" (S3: implicit MX, DMARC org-domain fallback,
-            failed lookups treated as unknown)
+        auth_policy: "rfc" (default: implicit MX, DMARC organizational-domain fallback, failed lookups treated
+            as unknown) or "strict" (literal record checks on the exact sender domain; the earlier behavior)
 
     Returns:
         Decision with verdict, numeric score, reasons, and indicators map

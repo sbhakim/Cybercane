@@ -17,7 +17,7 @@ from .deterministic import score_email
 # Public API
 # ============================================================================
 
-def classify_email(payload: Dict[str, Any]) -> ScanOut:
+def classify_email(payload: Dict[str, Any], auth_policy: str = "rfc") -> ScanOut:
     """
     Orchestrate normalization -> redaction -> deterministic scoring.
 
@@ -40,6 +40,7 @@ def classify_email(payload: Dict[str, Any]) -> ScanOut:
         allowed_brand_domains=[],
         rule_weights=None,
         enable_dns_checks=True,
+        auth_policy=auth_policy,
     )
 
     return ScanOut(

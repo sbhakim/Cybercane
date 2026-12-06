@@ -102,7 +102,7 @@ def _score(monkeypatch, table, zone=None, policy="rfc"):
                           enable_dns_checks=True, auth_policy=policy)
 
 
-def test_strict_policy_is_default_and_unchanged(monkeypatch):
+def test_strict_policy_unchanged(monkeypatch):
     t = {("alerts.example.com", "A"): True, ("_dmarc.example.com", "TXT"): ["v=DMARC1; p=reject"]}
     d_default = _score(monkeypatch, t, zone="example.com", policy="strict")
     assert d_default.indicators["has_mx"] is False and d_default.indicators["dmarc_present"] is False   # strict: no fallback
@@ -131,3 +131,8 @@ def test_rfc_nonexistent_domain_still_penalized(monkeypatch):
     d = _score(monkeypatch, t)
     assert d.indicators["auth"]["has_mx"] is False and d.indicators["auth"]["dmarc_present"] is False
     assert "Sender domain missing MX record" in d.reasons
+
+
+def test_rfc_policy_is_default():
+    import inspect
+    assert inspect.signature(_D.score_email).parameters["auth_policy"].default == "rfc"

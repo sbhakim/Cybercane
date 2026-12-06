@@ -159,7 +159,7 @@ def stage_pool():
         for i, r in pool.iterrows():
             if r.row_uid in done:
                 continue
-            p1 = classify_email(payload(r))
+            p1 = classify_email(payload(r), auth_policy="strict")      # the items were generated with strict checks
             vec = service._embed_text(service.sanitize_for_external(r.subject, r.body)[0])
             nb = nearest_neighbors(vec, K)
             risk = service._compute_ai_risk(p1, nb)
