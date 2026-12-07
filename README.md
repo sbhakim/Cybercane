@@ -10,7 +10,7 @@ Organizations usually calibrate phishing detectors on public corpora, because pr
 
 Paper (preprint): https://arxiv.org/abs/2604.23563
 
-> **Code for the current paper** is on the [`calibration-study`](https://github.com/sbhakim/Cybercane/tree/calibration-study) branch. Earlier results in this repository used a random split of DataPhish 2025, which the paper shows leaks 96% of its test set; use the group-aware splits on that branch instead.
+> **Code for the current paper** is in this repository (`api/app/evaluation/`). Earlier results here used a random split of DataPhish 2025, which the paper shows leaks 96% of its test set; use the group-aware splits instead.
 
 ---
 
@@ -76,7 +76,7 @@ docker compose up --build
 
 ## Reproducing the Paper
 
-On the [`calibration-study`](https://github.com/sbhakim/Cybercane/tree/calibration-study) branch, from the repository root:
+From the repository root:
 
 ```bash
 pip install -r api/requirements.txt
