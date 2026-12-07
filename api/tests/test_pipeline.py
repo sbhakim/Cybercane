@@ -5,7 +5,7 @@ import app.pipeline.deterministic as det
 def test_classify_email_shapes(monkeypatch):
     # Stub DNS/auth checks to keep tests offline
     monkeypatch.setattr(
-        det, "_auth_results_for_domain", lambda domain: {
+        det, "_auth_results_for_domain", lambda domain, *policy: {
             "has_mx": True,
             "spf_present": True,
             "dmarc_present": True,
